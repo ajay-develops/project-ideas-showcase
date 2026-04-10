@@ -1,8 +1,8 @@
 import NextLink from "next/link";
 import { Avatar, Link, Separator, Toolbar } from "@heroui/react";
 
+import { ThemeToggle } from "@/components/theme-toggle-dynamic";
 import { site, siteTitle } from "@/lib/site-branding";
-import { ThemeToggle } from "@/components/theme-toggle";
 
 export function SiteHeader() {
   return (
@@ -21,10 +21,9 @@ export function SiteHeader() {
           </span>
         </NextLink>
         <Separator className="hidden h-8 sm:block" orientation="vertical" />
-        <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 sm:gap-3">
-          <ThemeToggle />
+        <div className="hidden items-center gap-3 sm:flex">
           <Link
-            className="hidden text-sm sm:inline-flex"
+            className="text-sm"
             href={site.githubUrl}
             rel="noopener noreferrer"
             target="_blank"
@@ -41,6 +40,9 @@ export function SiteHeader() {
             @{site.githubLogin}
             <Link.Icon aria-hidden />
           </Link>
+        </div>
+        <div className="ml-auto">
+          <ThemeToggle />
         </div>
       </Toolbar>
     </header>
