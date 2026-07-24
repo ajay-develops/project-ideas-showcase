@@ -7,6 +7,7 @@ export const site = {
   twitterHandle: "ajay_develops",
   avatarUrl: "https://avatars.githubusercontent.com/u/100400299?v=4",
   githubUrl: "https://github.com/ajay-develops",
+  portfolioUrl: "https://ajaydevelops.in",
 } as const;
 
 export const siteTitle = "Project ideas — Ajay Kumar";
