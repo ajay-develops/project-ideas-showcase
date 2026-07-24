@@ -1,7 +1,8 @@
 import NextLink from "next/link";
 import { Avatar, Link, Separator, Toolbar } from "@heroui/react";
+import { FaSquareGithub } from "react-icons/fa6";
 
-import { GithubIcon, GlobeIcon } from "@/components/link-icons";
+import { GlobeIcon } from "@/components/link-icons";
 import { ThemeToggle } from "@/components/theme-toggle-dynamic";
 import { site, siteTitle } from "@/lib/site-branding";
 
@@ -41,7 +42,7 @@ export function SiteHeader() {
             target="_blank"
           >
             <Link.Icon aria-hidden className="!size-[1em]">
-              <GithubIcon />
+              <FaSquareGithub className="size-full" />
             </Link.Icon>
             Github
           </Link>
