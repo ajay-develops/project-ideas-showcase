@@ -12,6 +12,8 @@ export const site = {
 
 export const siteTitle = "Project ideas — Ajay Kumar";
 
+export const headerSubtitle = "Project Ideas";
+
 export function getSiteUrl(): string {
   const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
   if (configured) {

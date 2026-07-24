@@ -1,10 +1,33 @@
+import type { ReactNode } from "react";
 import NextLink from "next/link";
 import { Avatar, Link, Separator, Toolbar } from "@heroui/react";
 import { FaGithub } from "react-icons/fa6";
 
 import { GlobeIcon } from "@/components/link-icons";
 import { ThemeToggle } from "@/components/theme-toggle-dynamic";
-import { site, siteTitle } from "@/lib/site-branding";
+import { headerSubtitle, site } from "@/lib/site-branding";
+
+type HeaderNavLinkProps = {
+  href: string;
+  label: string;
+  icon: ReactNode;
+};
+
+function HeaderNavLink({ href, label, icon }: HeaderNavLinkProps) {
+  return (
+    <Link
+      className="flex flex-col items-center gap-0.5 text-[10px] leading-tight no-underline sm:text-xs"
+      href={href}
+      rel="noopener noreferrer"
+      target="_blank"
+    >
+      <Link.Icon aria-hidden className="!size-4 sm:!size-[1.125em]">
+        {icon}
+      </Link.Icon>
+      <span>{label}</span>
+    </Link>
+  );
+}
 
 export function SiteHeader() {
   return (
@@ -19,39 +42,25 @@ export function SiteHeader() {
             <span className="truncate text-sm font-semibold text-foreground">
               {site.authorName}
             </span>
-            <span className="truncate text-xs text-muted">{siteTitle}</span>
+            <span className="truncate text-xs text-muted">{headerSubtitle}</span>
           </span>
         </NextLink>
         <div className="ml-auto flex items-center gap-2 sm:gap-3">
           <Separator className="hidden h-8 sm:block" orientation="vertical" />
           <nav
             aria-label="External links"
-            className="flex items-center gap-2 sm:gap-3"
+            className="flex items-center gap-2 sm:gap-4"
           >
-            <Link
-              aria-label="Portfolio"
-              className="gap-1.5 text-sm max-sm:gap-0"
+            <HeaderNavLink
               href={site.portfolioUrl}
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              <Link.Icon aria-hidden className="!size-5 sm:!size-[1em]">
-                <GlobeIcon />
-              </Link.Icon>
-              <span className="hidden sm:inline">Portfolio</span>
-            </Link>
-            <Link
-              aria-label="Github"
-              className="gap-1.5 text-sm max-sm:gap-0"
+              icon={<GlobeIcon />}
+              label="Portfolio"
+            />
+            <HeaderNavLink
               href={site.githubUrl}
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              <Link.Icon aria-hidden className="!size-5 sm:!size-[1em]">
-                <FaGithub className="size-full" />
-              </Link.Icon>
-              <span className="hidden sm:inline">Github</span>
-            </Link>
+              icon={<FaGithub className="size-full" />}
+              label="Github"
+            />
           </nav>
           <ThemeToggle />
         </div>
