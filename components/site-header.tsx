@@ -24,26 +24,26 @@ export function SiteHeader() {
         <Separator className="hidden h-8 sm:block" orientation="vertical" />
         <div className="hidden items-center gap-3 sm:flex">
           <Link
-            className="gap-1 text-sm"
+            className="gap-1.5 text-sm"
             href={site.portfolioUrl}
             rel="noopener noreferrer"
             target="_blank"
           >
-            <Link.Icon aria-hidden>
+            <Link.Icon aria-hidden className="!size-[1em]">
               <GlobeIcon />
             </Link.Icon>
             Portfolio
           </Link>
           <Link
-            className="gap-1 text-sm"
+            className="gap-1.5 text-sm"
             href={site.githubUrl}
             rel="noopener noreferrer"
             target="_blank"
           >
-            <Link.Icon aria-hidden>
+            <Link.Icon aria-hidden className="!size-[1em]">
               <GithubIcon />
             </Link.Icon>
-            @{site.githubLogin}
+            Github
           </Link>
         </div>
         <div className="ml-auto">
