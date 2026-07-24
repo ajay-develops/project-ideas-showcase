@@ -1,6 +1,7 @@
 import NextLink from "next/link";
 import { Avatar, Link, Separator, Toolbar } from "@heroui/react";
 
+import { GithubIcon, GlobeIcon } from "@/components/link-icons";
 import { ThemeToggle } from "@/components/theme-toggle-dynamic";
 import { site, siteTitle } from "@/lib/site-branding";
 
@@ -23,22 +24,26 @@ export function SiteHeader() {
         <Separator className="hidden h-8 sm:block" orientation="vertical" />
         <div className="hidden items-center gap-3 sm:flex">
           <Link
-            className="text-sm"
-            href={site.githubUrl}
+            className="gap-1 text-sm"
+            href={site.portfolioUrl}
             rel="noopener noreferrer"
             target="_blank"
           >
-            Profile
-            <Link.Icon aria-hidden />
+            <Link.Icon aria-hidden>
+              <GlobeIcon />
+            </Link.Icon>
+            Portfolio
           </Link>
           <Link
-            className="text-sm"
+            className="gap-1 text-sm"
             href={site.githubUrl}
             rel="noopener noreferrer"
             target="_blank"
           >
+            <Link.Icon aria-hidden>
+              <GithubIcon />
+            </Link.Icon>
             @{site.githubLogin}
-            <Link.Icon aria-hidden />
           </Link>
         </div>
         <div className="ml-auto">
