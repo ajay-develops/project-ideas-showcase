@@ -9,8 +9,8 @@ import { site, siteTitle } from "@/lib/site-branding";
 export function SiteHeader() {
   return (
     <header className="border-b border-divider bg-background/80 backdrop-blur-md">
-      <Toolbar className="mx-auto flex h-16 max-w-3xl items-center gap-3 px-4 sm:px-6">
-        <NextLink className="flex min-w-0 flex-1 items-center gap-3" href="/">
+      <Toolbar className="mx-auto flex h-16 w-full max-w-3xl items-center gap-2 px-4 sm:gap-3 sm:px-6">
+        <NextLink className="flex min-w-0 items-center gap-3 sm:flex-1" href="/">
           <Avatar className="size-10 shrink-0">
             <Avatar.Image alt="" src={site.avatarUrl} />
             <Avatar.Fallback>{site.authorName.slice(0, 1)}</Avatar.Fallback>
@@ -22,32 +22,37 @@ export function SiteHeader() {
             <span className="truncate text-xs text-muted">{siteTitle}</span>
           </span>
         </NextLink>
-        <Separator className="hidden h-8 sm:block" orientation="vertical" />
-        <div className="hidden items-center gap-3 sm:flex">
-          <Link
-            className="gap-1.5 text-sm"
-            href={site.portfolioUrl}
-            rel="noopener noreferrer"
-            target="_blank"
+        <div className="ml-auto flex items-center gap-2 sm:gap-3">
+          <Separator className="hidden h-8 sm:block" orientation="vertical" />
+          <nav
+            aria-label="External links"
+            className="flex items-center gap-2 sm:gap-3"
           >
-            <Link.Icon aria-hidden className="!size-[1em]">
-              <GlobeIcon />
-            </Link.Icon>
-            Portfolio
-          </Link>
-          <Link
-            className="gap-1.5 text-sm"
-            href={site.githubUrl}
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            <Link.Icon aria-hidden className="!size-[1em]">
-              <FaGithub className="size-full" />
-            </Link.Icon>
-            Github
-          </Link>
-        </div>
-        <div className="ml-auto">
+            <Link
+              aria-label="Portfolio"
+              className="gap-1.5 text-sm max-sm:gap-0"
+              href={site.portfolioUrl}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <Link.Icon aria-hidden className="!size-5 sm:!size-[1em]">
+                <GlobeIcon />
+              </Link.Icon>
+              <span className="hidden sm:inline">Portfolio</span>
+            </Link>
+            <Link
+              aria-label="Github"
+              className="gap-1.5 text-sm max-sm:gap-0"
+              href={site.githubUrl}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <Link.Icon aria-hidden className="!size-5 sm:!size-[1em]">
+                <FaGithub className="size-full" />
+              </Link.Icon>
+              <span className="hidden sm:inline">Github</span>
+            </Link>
+          </nav>
           <ThemeToggle />
         </div>
       </Toolbar>
